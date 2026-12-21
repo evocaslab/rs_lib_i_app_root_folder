@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The README links are absolute (crates.io renders them as written), the README example runs as a doc test, and the
+  headings carry no emoji.
 - The repository moved from `Alirex` to `evocaslab` (GitHub redirects the old URLs): `repository` in `Cargo.toml`,
   the README badge and the links name the new owner, and the crates.io trusted publisher must name owner `evocaslab`.
 - Git history rewritten on 2026-11-28 to replace a personal commit e-mail: every commit SHA changed, and the tags
