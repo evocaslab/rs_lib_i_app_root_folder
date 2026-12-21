@@ -65,7 +65,7 @@ ISC, see [LICENSE.txt](https://github.com/evocaslab/rs_lib_i_app_root_folder/blo
 ## Dev
 
 Tools: [just](https://just.systems), [prek](https://github.com/j178/prek), Rust via rustup (the toolchain is pinned in
-`rust-toolchain.toml`), [cargo-deny](https://github.com/EmbarkStudios/cargo-deny).
+`rust-toolchain.toml`), [cargo-deny](https://github.com/EmbarkStudios/cargo-deny), [cargo-shear](https://github.com/Boshen/cargo-shear).
 
 ```shell
 just dev-hooks   # install the git hook (once per clone)
@@ -112,6 +112,7 @@ Generated from `needs.yaml` (`needs render`).
 | `rustfmt` (tool) | develop, ci | required | format hook (component listed in rust-toolchain.toml) |
 | `cargo-clippy` (tool) | develop, ci | required | lint hook with -D warnings (component listed in rust-toolchain.toml) |
 | `cargo-deny` (tool) | develop, ci | required | just q-check runs cargo deny check; CI uses cargo-deny-action |
+| `cargo-shear` (tool) | develop, ci | required | rust-shear hook fails on an unused dependency; CI installs it before the hooks |
 | `git` (tool) | develop, ci, release | required | version control and tag-based release |
 | `just` (tool) | develop, ci | required | task runner for the q-check gate and dev recipes |
 | `prek` (tool) | develop, ci | required | runs the quality gate hooks (uvx prek in CI) |

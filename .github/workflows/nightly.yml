@@ -31,6 +31,8 @@ jobs:
           just-version: "1.59.0"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install cargo-shear
+        run: cargo install --locked cargo-shear --version 1.14.1
       - name: Hooks
         # pre-commit-update bumps hook revisions: not a nightly check.
         run: uvx prek run --all-files --show-diff-on-failure

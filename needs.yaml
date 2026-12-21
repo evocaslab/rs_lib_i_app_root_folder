@@ -35,6 +35,13 @@ needs:
     check: command
     fix: cargo install --locked cargo-deny
   - kind: tool
+    name: cargo-shear
+    contexts: [develop, ci]
+    level: required
+    why: rust-shear hook fails on an unused dependency; CI installs it before the hooks
+    check: command
+    fix: cargo install --locked cargo-shear
+  - kind: tool
     name: git
     contexts: [develop, ci, release]
     level: required

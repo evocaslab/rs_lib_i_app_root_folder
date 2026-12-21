@@ -12,7 +12,7 @@ executable's folder, or the folder with `target` when run from a cargo build fol
 [just](https://just.systems) is the entry point (`just` lists recipes).
 
 - `just q-check`: the full gate. It must pass before committing: prek hooks (rustfmt, clippy with `-D warnings`, tests and
-  doc tests, rustdoc with `-D warnings`, markdownlint, prettier, zizmor, gitleaks, justfile format), then `cargo deny
+  doc tests, rustdoc with `-D warnings`, `cargo shear` (unused dependencies), markdownlint, prettier, zizmor, gitleaks, justfile format), then `cargo deny
 check` and `cargo package`. `just q-fast`: hooks only, no network. `just q-test`: tests.
 - `just dev-hooks` installs the git hook. `just q-secrets`: gitleaks over the whole history.
 - Prek fixers rewrite files; run the gate again until it passes. Never commit a bump of the `pre-commit-update` hook unasked.
