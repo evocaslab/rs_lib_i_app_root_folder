@@ -30,3 +30,8 @@ pub use get_executable_path::{
 
 pub mod get_app_root_folder;
 pub mod get_executable_path;
+
+/// Runs the README's Rust example as a doc test, so the published front door cannot rot.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+pub struct ReadmeDoctests;

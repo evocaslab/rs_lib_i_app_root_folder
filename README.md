@@ -3,7 +3,7 @@
 [![CI](https://github.com/evocaslab/rs_lib_i_app_root_folder/actions/workflows/ci.yml/badge.svg)](https://github.com/evocaslab/rs_lib_i_app_root_folder/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/app_root_folder.svg)](https://crates.io/crates/app_root_folder)
 [![docs.rs](https://img.shields.io/docsrs/app_root_folder)](https://docs.rs/app_root_folder)
-[![license: ISC](https://img.shields.io/crates/l/app_root_folder.svg)](LICENSE.txt)
+[![license: ISC](https://img.shields.io/crates/l/app_root_folder.svg)](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/LICENSE.txt)
 [![MSRV](https://img.shields.io/crates/msrv/app_root_folder.svg)](Cargo.toml)
 
 Allows you to get the root folder path of the app.
@@ -29,7 +29,7 @@ when the folder cannot be found (see the `# Panics` sections on docs.rs).
 
 The minimum supported Rust version is in `Cargo.toml` (`rust-version`) and is checked in CI.
 
-## 🤔 Why?
+## Why?
 
 ### Why do I need this?
 
@@ -53,16 +53,16 @@ Less boilerplate code. Call the function and get the result.
 
 ## Use with AI agents
 
-The repo ships one agent skill, [skills/app-root-folder/SKILL.md](skills/app-root-folder/SKILL.md): which function to
+The repo ships one agent skill, [skills/app-root-folder/SKILL.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/skills/app-root-folder/SKILL.md): which function to
 call at start-up and the build-folder rule. It runs no scripts and fetches nothing. Copy the `skills/app-root-folder`
 folder into your agent's skills directory (for Claude Code, `.claude/skills/`) to use it. The rules for agents that
-change this repo are in [AGENTS.md](AGENTS.md); the design is in [ARCHITECTURE.md](ARCHITECTURE.md).
+change this repo are in [AGENTS.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/AGENTS.md); the design is in [ARCHITECTURE.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/ARCHITECTURE.md).
 
 ## License
 
-ISC, see [LICENSE.txt](LICENSE.txt). The brand artwork in `brand/` is CC-BY-4.0 ([brand book](docs/brand.md)).
+ISC, see [LICENSE.txt](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/LICENSE.txt). The brand artwork in `brand/` is CC-BY-4.0 ([brand book](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/docs/brand.md)).
 
-## 🛠️ Dev
+## Dev
 
 Tools: [just](https://just.systems), [prek](https://github.com/j178/prek), Rust via rustup (the toolchain is pinned in
 `rust-toolchain.toml`), [cargo-deny](https://github.com/EmbarkStudios/cargo-deny).
@@ -73,10 +73,10 @@ just q-check     # the full gate: hooks (fmt, clippy, tests, docs), cargo deny, 
 just             # all recipes
 ```
 
-Release: a pull request that moves `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md) to the new version and bumps
+Release: a pull request that moves `[Unreleased]` in [CHANGELOG.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/CHANGELOG.md) to the new version and bumps
 `Cargo.toml`. When it lands on `main`, `.github/workflows/release.yml` sees the untagged version, runs the checks
 (including `cargo semver-checks`), publishes to crates.io by trusted publishing, and creates the `vX.Y.Z` tag and the
-GitHub release from the changelog. Rules for contributors and agents: [AGENTS.md](AGENTS.md).
+GitHub release from the changelog. Rules for contributors and agents: [AGENTS.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/AGENTS.md).
 
 CI (`.github/workflows/ci.yml`) runs on every pull request: the prek gate (format, clippy, tests, rustdoc, zizmor,
 markdownlint, gitleaks), tests and clippy on Linux, macOS and Windows, a check on the MSRV, `cargo deny` and a publish
