@@ -97,6 +97,13 @@ repos:
         types: [rust]
         language: system
 
+      - id: rust-shear
+        name: Rust unused dependencies (cargo-shear)
+        entry: scripts/quality/cargo.sh shear
+        pass_filenames: false
+        files: ^(Cargo\.toml|Cargo\.lock|.*\.rs)$
+        language: system
+
   - repo: local
     hooks:
       - id: dev-flow
