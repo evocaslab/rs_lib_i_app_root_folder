@@ -1,0 +1,4 @@
+# Supply chain: resolve no crate version younger than a week.
+# https://github.com/evocaslab/hq/blob/main/practices/supply-chain-security.md#cooldown-minimum-release-age
+[registry]
+global-min-publish-age = "7 days"
