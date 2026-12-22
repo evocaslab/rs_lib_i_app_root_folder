@@ -33,6 +33,9 @@ unit_bindings = "warn"
 unused_lifetimes = "warn"
 unused_macro_rules = "warn"
 
+[lints.cargo]
+unused_dependencies = "warn"
+
 [lints.rustdoc]
 broken_intra_doc_links = "warn"
 private_intra_doc_links = "warn"
