@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - README: a light and dark banner with the crate's mark, built from `brand/`.
+- README: a maturity line and a docs map with links to the decision records and the security policy.
 - The README links are absolute (crates.io renders them as written), the README example runs as a doc test, and the
   headings carry no emoji.
 - The repository moved from `Alirex` to `evocaslab` (GitHub redirects the old URLs): `repository` in `Cargo.toml`,
