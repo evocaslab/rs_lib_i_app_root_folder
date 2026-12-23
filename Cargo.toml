@@ -8,8 +8,10 @@ description = "Get the path to the app root folder (the folder of the executable
 license = "ISC"
 documentation = "https://docs.rs/app_root_folder"
 repository = "https://github.com/evocaslab/rs_lib_i_app_root_folder"
-readme = "README.md"
-include = ["/src", "/README.md", "/LICENSE.txt", "/CHANGELOG.md"]
+# The crates.io page: README.md with absolute links, written by `dossier registry --write`.
+readme = "README.registry.md"
+# README.md ships too: a doc test reads it.
+include = ["/src", "/README.md", "/README.registry.md","/LICENSE.txt", "/CHANGELOG.md"]
 
 keywords = ["path", "root", "executable", "directory"]
 categories = ["filesystem"]

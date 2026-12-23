@@ -12,7 +12,7 @@ executable's folder, or the folder with `target` when run from a cargo build fol
 [just](https://just.systems) is the entry point (`just` lists recipes).
 
 - `just q-check`: the full gate. It must pass before committing: prek hooks (rustfmt, clippy with `-D warnings`, tests and
-  doc tests, rustdoc with `-D warnings`, `cargo shear` (unused dependencies), markdownlint, prettier, zizmor, gitleaks, justfile format), then `cargo deny
+  doc tests, rustdoc with `-D warnings`, `cargo shear` (unused dependencies), markdownlint, prettier, zizmor, gitleaks, justfile format, `dossier check`), then `cargo deny
 check` and `cargo package`. `just q-fast`: hooks only, no network. `just q-test`: tests.
 - `just dev-hooks` installs the git hook. `just q-secrets`: gitleaks over the whole history.
 - Prek fixers rewrite files; run the gate again until it passes. Never commit a bump of the `pre-commit-update` hook unasked.
@@ -53,7 +53,7 @@ check` and `cargo package`. `just q-fast`: hooks only, no network. `just q-test`
 
 Version lives only in `Cargo.toml`. SemVer (while `0.x`: breaking or feature = minor, fix = patch). Releases are
 automatic: a release is a pull request that moves `[Unreleased]` in `CHANGELOG.md` to `## [X.Y.Z] - date`, bumps
-`Cargo.toml` and `Cargo.lock`, and lands on `main` with green CI. On every push to `main`, `release.yml` checks whether
+`Cargo.toml` and `Cargo.lock`, writes `README.registry.md` again (`dossier registry --write`), and lands on `main` with green CI. On every push to `main`, `release.yml` checks whether
 `vX.Y.Z` is tagged; if not, it runs `just rel-check`, the tests, `cargo semver-checks` (the bump must match the API
 change against the last crates.io release) and a publish dry run, then `cargo publish` by crates.io trusted publishing
 (environment `release`), then creates the tag and the GitHub release from the changelog section. Never tag or publish
