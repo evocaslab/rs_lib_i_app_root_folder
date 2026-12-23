@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
 ### Changed
 
 - README: a light and dark banner with the crate's mark, built from `brand/`.
@@ -35,6 +37,10 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 
 - Going up from a build folder, a file named `target` no longer counts as the cargo target folder; only a folder does.
+
+### Added
+
+- README states maturity and links the decision records and security policy
 
 ## [0.1.1] - 2026-10-25
 
