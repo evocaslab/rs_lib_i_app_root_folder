@@ -15,6 +15,8 @@
 
 Allows you to get the root folder path of the app.
 
+Status: beta. Published on crates.io; while the version is `0.x`, a minor release may break the API.
+
 ## Install
 
 ```shell
@@ -57,6 +59,14 @@ app.
 ### Why do I need this library? And not implement it by myself?
 
 Less boilerplate code. Call the function and get the result.
+
+## Docs map
+
+- [ARCHITECTURE.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/ARCHITECTURE.md): how it is built.
+- [Decision records](https://github.com/evocaslab/rs_lib_i_app_root_folder/tree/main/docs/decisions/): choices made and why.
+- [User stories](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/docs/user-stories.md): who uses it and for what.
+- [CHANGELOG.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/CHANGELOG.md): what changed in each release.
+- [SECURITY.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/SECURITY.md): how to report a vulnerability.
 
 ## Use with AI agents
 
