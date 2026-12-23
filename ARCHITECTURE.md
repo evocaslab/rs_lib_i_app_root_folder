@@ -21,6 +21,7 @@ One library crate, no binary. `src/get_executable_path.rs` reads the executable 
 
 - The rule is pure on a given executable path (`get_app_root_folder_by_executable`), so it is tested without running from a real install.
 - Every failure has its own error variant (no parent, no `target` folder, missing root); the panicking functions document `# Panics`.
+- No runtime or build dependencies (`scripts/quality/boundaries.sh`, run by `dossier check`).
 - No `unsafe`, no `unwrap` outside tests (`Cargo.toml [lints]`).
 
 ## Where to start reading
