@@ -57,7 +57,7 @@ src/dossier/fix.py: def plan(root: Path, selected: Iterable[str]) -> list[Change
 
 ## Changelog highlights
 
-**0.7.0**
+### 0.7.0
 
 - **Generated README blocks**: `dossier readme [--write]` and the check `readme-current` keep
   badges, install lines, `just` commands, doc links and public features in step with the repo, opted
@@ -79,7 +79,7 @@ src/dossier/fix.py: def plan(root: Path, selected: Iterable[str]) -> list[Change
   sentence or code block that only mentions the markers.
 - Fixed: `contracts` and `boundaries` look up a command such as `./scripts/gen.sh` in the checked
   repo, also when run from another folder.
-- Fixed: the target of a link around an image (`[![badge](img.svg)](page.md)`) is read.
+- Fixed: the target of a link around an image (a linked badge) is read.
 - Fixed: `check links` and `frontdoor` accept `%20` escapes, `?query` and links from the repo root
   (`/docs/x.md`). `check links` no longer passes a path that exists only on the machine.
 - Fixed: a broken `pyproject.toml`, `Cargo.toml` or `package.json` is `unknown` in `contracts` and
