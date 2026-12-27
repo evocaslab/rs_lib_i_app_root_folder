@@ -58,6 +58,7 @@ src/dossier/fix.py: def plan(root: Path, selected: Iterable[str]) -> list[Change
 ## Changelog highlights
 
 **0.7.0**
+
 - **Generated README blocks**: `dossier readme [--write]` and the check `readme-current` keep
   badges, install lines, `just` commands, doc links and public features in step with the repo, opted
   in with `readme:` in `dossier.yaml`.
@@ -97,7 +98,7 @@ src/dossier/fix.py: def plan(root: Path, selected: Iterable[str]) -> list[Change
 - Fixed: `check links` no longer checks a link written inside inline code, or inside a fenced block
   that is quoted or holds a shorter fence.
 - Fixed: `check links` keeps an underscore inside a word (and inside code) in a heading's anchor, as
-(11 more)
+  (11 more)
 
 ## Done when
 
