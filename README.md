@@ -7,11 +7,11 @@
 </picture>
 <!-- brand:end -->
 
-[![CI](https://github.com/evocaslab/rs_lib_i_app_root_folder/actions/workflows/ci.yml/badge.svg)](https://github.com/evocaslab/rs_lib_i_app_root_folder/actions/workflows/ci.yml)
-[![crates.io](https://img.shields.io/crates/v/app_root_folder.svg)](https://crates.io/crates/app_root_folder)
-[![docs.rs](https://img.shields.io/docsrs/app_root_folder)](https://docs.rs/app_root_folder)
-[![license: ISC](https://img.shields.io/crates/l/app_root_folder.svg)](LICENSE.txt)
-[![MSRV](https://img.shields.io/crates/msrv/app_root_folder.svg)](Cargo.toml)
+<!-- dossier:readme-badges:start -->
+
+[![CI](https://github.com/evocaslab/rs_lib_i_app_root_folder/actions/workflows/ci.yml/badge.svg)](https://github.com/evocaslab/rs_lib_i_app_root_folder/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/tag/evocaslab/rs_lib_i_app_root_folder?sort=semver&label=release)](https://github.com/evocaslab/rs_lib_i_app_root_folder/tags) [![License](https://img.shields.io/github/license/evocaslab/rs_lib_i_app_root_folder)](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/HEAD/LICENSE.txt) ![MSRV 1.85](https://img.shields.io/badge/MSRV-1.85-blue) [![Docs](https://img.shields.io/badge/docs-site-blue)](https://docs.rs/app_root_folder)
+
+<!-- dossier:readme-badges:end -->
 
 Allows you to get the root folder path of the app.
 
