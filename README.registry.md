@@ -14,6 +14,8 @@
 
 <!-- dossier:readme-badges:end -->
 
+[![crates.io](https://img.shields.io/crates/v/app_root_folder.svg)](https://crates.io/crates/app_root_folder)
+
 Allows you to get the root folder path of the app.
 
 Status: beta. Published on crates.io; while the version is `0.x`, a minor release may break the API.
