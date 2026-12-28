@@ -92,7 +92,7 @@ just             # all recipes
 ```
 
 `README.registry.md` is the copy crates.io shows, with links to the version's tag. Never edit it: after a change to
-this README or to the version, write it again with `uvx --from evocaslab-dossier==0.5.0 dossier registry --write`.
+this README or to the version, write it again with `uvx --from evocaslab-dossier==0.8.2 dossier registry --write`.
 
 Release: a pull request that moves `[Unreleased]` in [CHANGELOG.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/CHANGELOG.md) to the new version, bumps
 `Cargo.toml` and writes `README.registry.md` again. When it lands on `main`, `.github/workflows/release.yml` sees the untagged version, runs the checks
