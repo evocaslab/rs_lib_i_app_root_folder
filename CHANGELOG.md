@@ -10,6 +10,11 @@ All notable changes to this project are documented here. The format follows
 
 - The crates.io page shows `README.registry.md`, a generated copy of the README whose links point at the release tag.
 
+### Fixed
+
+- `get_app_root_folder_by_executable` and its `try_` variant return `.` for a bare executable name such as `app`;
+  before, they reported a missing folder with an empty path.
+
 ## [0.2.0] - 2026-12-23
 
 ### Changed
@@ -66,6 +71,7 @@ All notable changes to this project are documented here. The format follows
 
 First release on crates.io (the source is the commit `e561dc0`; there was no git tag, `v0.1.0` now points to it).
 
-[Unreleased]: https://github.com/evocaslab/rs_lib_i_app_root_folder/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/evocaslab/rs_lib_i_app_root_folder/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/evocaslab/rs_lib_i_app_root_folder/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/evocaslab/rs_lib_i_app_root_folder/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/evocaslab/rs_lib_i_app_root_folder/releases/tag/v0.1.0
