@@ -73,3 +73,11 @@ by hand (`just release`, the gate plus a dry run, only); a version that is alrea
   [Reasoning](https://github.com/evocaslab/hq/blob/main/practices/agent-instructions.md#use-the-mcp-for-practices-and-tasks).
 
 Shared best practices and the reasons behind these rules: <https://github.com/evocaslab/hq/tree/main/practices>
+
+## Tasks live in HQ
+
+This repo keeps no `docs/backlog/B-*.md` files: its tasks live in HQ's backlog (`backlog_repo.source = hub`,
+exported at `256c399e0172a72972aa475e7ec235bdb1dd42c7`). Pick, claim, note, file and close them with the `hq` MCP (`backlog_next`,
+`backlog_file`, `backlog_done`) or `hq backlog`; the `no-backlog-files` hook refuses an item file. The old
+text of an item: `git show 256c399e0172a72972aa475e7ec235bdb1dd42c7:docs/backlog/<id>.md`. Practice: `tasks-in-hq` in HQ's
+`practices/` (no link: HQ is private and this file may be public).
