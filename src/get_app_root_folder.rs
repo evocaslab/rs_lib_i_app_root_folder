@@ -13,6 +13,15 @@ use std::path::{Path, PathBuf};
 /// If the binary is moved out of the build folder, it is the folder of the binary.
 pub type AppRootFolderPath = PathBuf;
 
+/// Replaces an empty path with `.`, which is what `Path::parent` and `Path::ancestors` yield for the current folder.
+fn current_if_empty(path: &Path) -> &Path {
+    if path.as_os_str().is_empty() {
+        Path::new(".")
+    } else {
+        path
+    }
+}
+
 /// Returns the app root folder for the given executable, or why it cannot be found.
 ///
 /// If the executable is in a cargo build folder (its folder or a parent holds a `.cargo-lock` file), the result is the
@@ -57,11 +66,7 @@ pub fn try_get_app_root_folder_by_executable(
                 path: executable.clone(),
             })?;
     // The parent of a bare name such as `app` is an empty path, which means the current folder.
-    let main_folder_candidate = if main_folder_candidate.as_os_str().is_empty() {
-        Path::new(".")
-    } else {
-        main_folder_candidate
-    };
+    let main_folder_candidate = current_if_empty(main_folder_candidate);
 
     // TODO: ? Make better indicator?
     // Cargo puts `.cargo-lock` in the profile folder (`target/debug`). Test and example binaries sit deeper, in folders
@@ -70,19 +75,20 @@ pub fn try_get_app_root_folder_by_executable(
         .ancestors()
         .find(|folder| folder.join(".cargo-lock").exists());
 
-    let root: PathBuf = if let Some(build_folder) = build_folder {
+    let root = if let Some(build_folder) = build_folder {
         // The executable is in the target/..., we need to go up.
-        build_folder
+        let folder = build_folder
             .ancestors()
             // A folder: a file named `target` is not a cargo target folder.
             .find(|folder| folder.join("target").is_dir())
             .ok_or_else(|| AppRootFolderError::NoTargetFolder {
                 path: executable.clone(),
-            })?
-            .into()
+            })?;
+        // For a relative path such as `target/debug/app`, `ancestors()` yields an empty path for the current folder.
+        current_if_empty(folder).to_path_buf()
     } else {
         // The parent of the binary is already the app root folder.
-        main_folder_candidate.into()
+        main_folder_candidate.to_path_buf()
     };
 
     if root.exists() {

@@ -12,6 +12,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- `get_app_root_folder_by_executable` and its `try_` variant return `.` for a relative executable path inside `target/`
+  such as `target/debug/app`; before, they failed with `RootMissing` on an empty path.
 - `get_app_root_folder_by_executable` and its `try_` variant return `.` for a bare executable name such as `app`;
   before, they reported a missing folder with an empty path.
 - Test and example binaries (`cargo test`, `cargo run --example`) get the project folder; before, they got their own
