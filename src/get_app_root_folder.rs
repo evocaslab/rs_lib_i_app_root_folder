@@ -77,10 +77,14 @@ pub fn try_get_app_root_folder_by_executable(
 
     let root = if let Some(build_folder) = build_folder {
         // The executable is in the target/..., we need to go up.
+        // Only real parents: the build folder may hold its own `target` folder. After `.` or `..` there is none to
+        // reach lexically (the next ancestor of `.` is the empty path, the same folder again).
         let folder = build_folder
             .ancestors()
+            .take_while(|folder| folder.file_name().is_some())
+            .filter_map(Path::parent)
             // A folder: a file named `target` is not a cargo target folder.
-            .find(|folder| folder.join("target").is_dir())
+            .find(|folder| current_if_empty(folder).join("target").is_dir())
             .ok_or_else(|| AppRootFolderError::NoTargetFolder {
                 path: executable.clone(),
             })?;
@@ -325,6 +329,16 @@ mod tests {
         fs::write(build.join(".cargo-lock"), "").unwrap();
         // A file called `target` next to the executable must not stop the walk up.
         fs::write(build.join("target"), "").unwrap();
+        let executable = executable_in(&build);
+        assert_eq!(get_app_root_folder_by_executable(&executable), scratch.0);
+    }
+
+    #[test]
+    fn a_target_folder_inside_the_build_folder_does_not_stop_the_walk_up() {
+        let scratch = Scratch::new("target_in_build");
+        let build = scratch.0.join("target").join("debug");
+        fs::create_dir_all(build.join("target")).unwrap();
+        fs::write(build.join(".cargo-lock"), "").unwrap();
         let executable = executable_in(&build);
         assert_eq!(get_app_root_folder_by_executable(&executable), scratch.0);
     }

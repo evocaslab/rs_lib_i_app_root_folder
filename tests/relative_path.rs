@@ -1,6 +1,8 @@
 //! Relative executable paths inside `target/` (isolated in its own process because it changes the working directory).
 
-use app_root_folder::{get_app_root_folder_by_executable, try_get_app_root_folder_by_executable};
+use app_root_folder::{
+    AppRootFolderError, get_app_root_folder_by_executable, try_get_app_root_folder_by_executable,
+};
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -68,6 +70,20 @@ fn relative_executable_in_target_gives_the_current_folder() {
             relative.display()
         );
     }
+
+    // From inside the build folder, its own `target` folder must not make it the root: a relative path does not reach
+    // the real parents, so there is no target folder to find.
+    fs::create_dir_all(build.join("target")).unwrap();
+    env::set_current_dir(&build).unwrap();
+    for relative in [PathBuf::from("app"), Path::new("deps").join("app")] {
+        let result = try_get_app_root_folder_by_executable(&relative);
+        assert!(
+            matches!(result, Err(AppRootFolderError::NoTargetFolder { .. })),
+            "{}: {result:?}",
+            relative.display()
+        );
+    }
+    env::set_current_dir(&scratch.path).unwrap();
 
     // An absolute path still gives the full project folder.
     assert_eq!(
