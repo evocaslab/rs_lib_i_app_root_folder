@@ -63,6 +63,9 @@ app.
 
 Less boilerplate code. Call the function and get the result.
 
+The other ways to do it, and when to pick them:
+[WHY.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/WHY.md).
+
 ## Docs map
 
 - [ARCHITECTURE.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/ARCHITECTURE.md): how it is built.
