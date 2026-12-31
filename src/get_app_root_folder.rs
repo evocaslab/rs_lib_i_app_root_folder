@@ -330,6 +330,16 @@ mod tests {
     }
 
     #[test]
+    fn a_target_folder_inside_the_build_folder_does_not_stop_the_walk_up() {
+        let scratch = Scratch::new("target_in_build");
+        let build = scratch.0.join("target").join("debug");
+        fs::create_dir_all(build.join("target")).unwrap();
+        fs::write(build.join(".cargo-lock"), "").unwrap();
+        let executable = executable_in(&build);
+        assert_eq!(get_app_root_folder_by_executable(&executable), scratch.0);
+    }
+
+    #[test]
     fn the_nearest_folder_with_target_wins() {
         let scratch = Scratch::new("nearest");
         fs::create_dir_all(scratch.0.join("target")).unwrap();
