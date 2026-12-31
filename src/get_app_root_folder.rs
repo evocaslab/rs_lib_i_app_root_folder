@@ -1,7 +1,7 @@
 //! The root folder of the app.
 
 use crate::get_executable_path::{AppRootFolderError, ExecutablePath, try_get_executable_path};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Path to the app root folder.
 ///
@@ -51,6 +51,12 @@ pub fn try_get_app_root_folder_by_executable(
             .ok_or_else(|| AppRootFolderError::NoParent {
                 path: executable.clone(),
             })?;
+    // The parent of a bare name such as `app` is an empty path, which means the current folder.
+    let main_folder_candidate = if main_folder_candidate.as_os_str().is_empty() {
+        Path::new(".")
+    } else {
+        main_folder_candidate
+    };
 
     // TODO: ? Make better indicator?
     let build_folder_indicator = main_folder_candidate.join(".cargo-lock");
@@ -150,7 +156,6 @@ pub fn get_app_root_folder() -> AppRootFolderPath {
 mod tests {
     use super::*;
     use std::fs;
-    use std::path::Path;
 
     /// A scratch folder under the system temp dir, removed on drop.
     struct Scratch(PathBuf);
@@ -262,6 +267,15 @@ mod tests {
         assert!(
             matches!(&error, AppRootFolderError::RootMissing { path } if *path == missing),
             "{error:?}"
+        );
+    }
+
+    #[test]
+    fn a_bare_executable_name_gives_the_current_folder() {
+        let executable = ExecutablePath::from("app");
+        assert_eq!(
+            try_get_app_root_folder_by_executable(&executable).unwrap(),
+            Path::new(".")
         );
     }
 

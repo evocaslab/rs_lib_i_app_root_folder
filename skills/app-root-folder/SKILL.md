@@ -7,11 +7,11 @@ description: Find a Rust application's root folder (next to the executable, or t
 
 Add the crate with `cargo add app_root_folder`, then call it once at start-up:
 
-| Function                                   | Returns                               | On failure                       |
-| ------------------------------------------ | ------------------------------------- | -------------------------------- |
-| `try_get_app_root_folder()`                | `Result<PathBuf, AppRootFolderError>` | error                            |
-| `get_app_root_folder()`                    | `PathBuf`                             | panics                           |
-| `get_app_root_folder_by_executable(&Path)` | `PathBuf`                             | panics; the pure rule, for tests |
+| Function                                      | Returns                               | On failure                       |
+| --------------------------------------------- | ------------------------------------- | -------------------------------- |
+| `try_get_app_root_folder()`                   | `Result<PathBuf, AppRootFolderError>` | error                            |
+| `get_app_root_folder()`                       | `PathBuf`                             | panics                           |
+| `get_app_root_folder_by_executable(&PathBuf)` | `PathBuf`                             | panics; the pure rule, for tests |
 
 ## Steps
 
