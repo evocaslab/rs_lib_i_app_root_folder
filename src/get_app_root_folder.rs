@@ -77,10 +77,14 @@ pub fn try_get_app_root_folder_by_executable(
 
     let root = if let Some(build_folder) = build_folder {
         // The executable is in the target/..., we need to go up.
+        // Only real parents: the build folder may hold its own `target` folder. After `.` or `..` there is none to
+        // reach lexically (the next ancestor of `.` is the empty path, the same folder again).
         let folder = build_folder
             .ancestors()
+            .take_while(|folder| folder.file_name().is_some())
+            .filter_map(Path::parent)
             // A folder: a file named `target` is not a cargo target folder.
-            .find(|folder| folder.join("target").is_dir())
+            .find(|folder| current_if_empty(folder).join("target").is_dir())
             .ok_or_else(|| AppRootFolderError::NoTargetFolder {
                 path: executable.clone(),
             })?;

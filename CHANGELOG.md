@@ -12,6 +12,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- A folder named `target` inside the cargo build folder (`target/debug/target`) is no longer taken for the sign of the
+  project root; before, the build folder was returned instead of the project folder.
 - `get_app_root_folder_by_executable` and its `try_` variant return `.` for a relative executable path inside `target/`
   such as `target/debug/app`; before, they failed with `RootMissing` on an empty path.
 - `get_app_root_folder_by_executable` and its `try_` variant return `.` for a bare executable name such as `app`;
