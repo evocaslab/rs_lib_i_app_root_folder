@@ -2,13 +2,12 @@
 
 The working directory changes with where a program is started, and `CARGO_MANIFEST_DIR` is a folder of the build
 machine. An app that keeps files next to itself needs its executable's folder when installed and its project folder
-under `cargo run`. `app_root_folder` gives that one rule: the folder of the executable, or, when that folder is a cargo
-build folder (it holds `.cargo-lock`), the nearest parent with a `target` folder.
+under `cargo run`, `cargo test` and `cargo run --example`. `app_root_folder` gives that one rule: the folder of the
+executable, or, when it is in a cargo build folder (its folder or a parent holds `.cargo-lock`), the nearest parent of
+the build folder with a `target` folder.
 
 ## When not to use it
 
-- You need the project folder under `cargo test` or `cargo run --example`. Those binaries sit in `deps` or `examples`,
-  which hold no `.cargo-lock`, so the result is that folder.
 - Your build output is not a folder called `target` (`CARGO_TARGET_DIR`, `build.target-dir`): the rule does not find
   your project.
 - Files belong to the user, not to the app: settings, caches and data go to the operating system's folders.

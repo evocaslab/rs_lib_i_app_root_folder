@@ -1,4 +1,4 @@
-//! The binaries cargo builds below the profile folder: tests in `deps`, examples in `examples`.
+//! The binaries cargo builds below the profile folder: tests and examples.
 
 use std::env::consts::EXE_SUFFIX;
 use std::path::Path;
@@ -14,9 +14,12 @@ fn a_test_binary_gets_the_project_folder() {
 
 #[test]
 fn an_example_binary_gets_the_project_folder() {
-    // This test is `<profile>/deps/<name>`; `cargo test` builds the example into `<profile>/examples`.
+    // `cargo test` builds the example into `<profile>/examples`; this test sits somewhere below `<profile>`.
     let test = std::env::current_exe().unwrap();
-    let profile = test.parent().unwrap().parent().unwrap();
+    let profile = test
+        .ancestors()
+        .find(|folder| folder.join(".cargo-lock").exists())
+        .unwrap();
     let example = profile
         .join("examples")
         .join(format!("root_folder{EXE_SUFFIX}"));

@@ -4,7 +4,7 @@ Reviewed against the code on 2026-11-28.
 
 ## Context
 
-A Rust application calls the library at start-up and gets a `PathBuf`: the folder of its own executable, or, when the executable sits in a cargo build folder (`target/debug`, `target/<triple>/release`, ...), the folder that contains `target`. The library reads the executable path from the OS and the folder structure; it writes nothing.
+A Rust application calls the library at start-up and gets a `PathBuf`: the folder of its own executable, or, when the executable sits in a cargo build folder (`target/debug`, `target/<triple>/release`, ..., or a subfolder of one), the folder that contains `target`. The library reads the executable path from the OS and the folder structure; it writes nothing.
 
 ```mermaid
 flowchart LR
@@ -15,7 +15,7 @@ flowchart LR
 
 ## Containers
 
-One library crate, no binary. `src/get_executable_path.rs` reads the executable path and defines `AppRootFolderError`; `src/get_app_root_folder.rs` applies the build-folder rule; `src/lib.rs` re-exports both. Tests sit next to the code (`#[cfg(test)]` modules).
+One library crate, no binary. `src/get_executable_path.rs` reads the executable path and defines `AppRootFolderError`; `src/get_app_root_folder.rs` applies the build-folder rule; `src/lib.rs` re-exports both. Tests sit next to the code (`#[cfg(test)]` modules); `tests/build_folder.rs` runs a real test binary and the `examples/root_folder.rs` binary.
 
 ## Invariants
 

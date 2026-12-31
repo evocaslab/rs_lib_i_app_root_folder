@@ -14,6 +14,8 @@ All notable changes to this project are documented here. The format follows
 
 - `get_app_root_folder_by_executable` and its `try_` variant return `.` for a bare executable name such as `app`;
   before, they reported a missing folder with an empty path.
+- Test and example binaries (`cargo test`, `cargo run --example`) get the project folder; before, they got their own
+  folder inside `target`.
 
 ## [0.2.0] - 2026-12-23
 
