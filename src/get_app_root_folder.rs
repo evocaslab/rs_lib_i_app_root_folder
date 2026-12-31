@@ -15,15 +15,20 @@ pub type AppRootFolderPath = PathBuf;
 
 /// Returns the app root folder for the given executable, or why it cannot be found.
 ///
-/// If the executable's folder is a cargo build folder (it holds a `.cargo-lock` file), the result is the nearest parent
-/// folder that contains a `target` folder, for example:
+/// If the executable is in a cargo build folder (its folder or a parent holds a `.cargo-lock` file), the result is the
+/// nearest parent of the build folder that contains a `target` folder. Build folders are, for example:
 ///
 /// - `target/debug`
 /// - `target/release`
 /// - `target/{target}/debug`
 /// - `target/{target}/release`
 ///
+/// Test and example binaries sit in subfolders of these, so they give the same result.
+///
 /// Otherwise the folder of the executable already is the app root folder.
+///
+/// A build folder with another name than `target` (`CARGO_TARGET_DIR`, `build.target-dir`) is not supported: the
+/// result is then an error or a folder that is not your project.
 ///
 /// # Errors
 ///
@@ -59,11 +64,15 @@ pub fn try_get_app_root_folder_by_executable(
     };
 
     // TODO: ? Make better indicator?
-    let build_folder_indicator = main_folder_candidate.join(".cargo-lock");
+    // Cargo puts `.cargo-lock` in the profile folder (`target/debug`). Test and example binaries sit deeper, in folders
+    // that differ between cargo versions (`deps`, `examples`, `build/<package>/<hash>/out`): search the whole way up.
+    let build_folder = main_folder_candidate
+        .ancestors()
+        .find(|folder| folder.join(".cargo-lock").exists());
 
-    let root: PathBuf = if build_folder_indicator.exists() {
+    let root: PathBuf = if let Some(build_folder) = build_folder {
         // The executable is in the target/..., we need to go up.
-        main_folder_candidate
+        build_folder
             .ancestors()
             // A folder: a file named `target` is not a cargo target folder.
             .find(|folder| folder.join("target").is_dir())
@@ -217,6 +226,24 @@ mod tests {
         fs::write(build.join(".cargo-lock"), "").unwrap();
         let executable = executable_in(&build);
         assert_eq!(get_app_root_folder_by_executable(&executable), scratch.0);
+    }
+
+    #[test]
+    fn executable_below_the_build_folder_gives_the_project_folder() {
+        let scratch = Scratch::new("below");
+        let build = scratch.0.join("target").join("debug");
+        fs::create_dir_all(&build).unwrap();
+        fs::write(build.join(".cargo-lock"), "").unwrap();
+        for below in ["deps", "examples", "build/app/0123/out"] {
+            let folder = build.join(below);
+            fs::create_dir_all(&folder).unwrap();
+            let executable = executable_in(&folder);
+            assert_eq!(
+                get_app_root_folder_by_executable(&executable),
+                scratch.0,
+                "{below}"
+            );
+        }
     }
 
     #[test]

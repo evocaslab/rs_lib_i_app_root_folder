@@ -35,8 +35,10 @@ fn main() {
 ```
 
 The rule: the folder of the running executable. If the executable is in a cargo build folder (`target/debug`,
-`target/release`, `target/<triple>/debug`, ...), the result is the folder that contains `target`. The functions panic
-when the folder cannot be found (see the `# Panics` sections on docs.rs).
+`target/release`, `target/<triple>/debug`, ..., or a subfolder of one, where test and example binaries are), the result
+is the folder that contains `target`. So `cargo run`, `cargo test` and `cargo run --example` give the project folder.
+A build folder with another name than `target` (`CARGO_TARGET_DIR`, `build.target-dir`) is not supported. The
+functions panic when the folder cannot be found (see the `# Panics` sections on docs.rs).
 
 The minimum supported Rust version is in `Cargo.toml` (`rust-version`) and is checked in CI.
 
