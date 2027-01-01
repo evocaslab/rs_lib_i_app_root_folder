@@ -20,13 +20,13 @@ Allows you to get the root folder path of the app.
 
 Status: beta. Published on crates.io; while the version is `0.x`, a minor release may break the API.
 
-## Install
+## Install 📦
 
 ```shell
 cargo add app_root_folder
 ```
 
-## Example
+## Use 🚀
 
 ```rust
 fn main() {
@@ -43,114 +43,30 @@ functions panic when the folder cannot be found (see the `# Panics` sections on 
 
 The minimum supported Rust version is in `Cargo.toml` (`rust-version`) and is checked in CI.
 
-## Why?
+## Docs 📚
 
-### Why do I need this?
-
-This can be useful when CWD (current working directory) is not enough.
-
-And the `manifest directory` is different.
-
-You can see the same thing in Python as:
-
-- BASE_DIR
-- ROOT_DIR
-
-So, this can be useful, also, for projects that moving from Python (with this approach) to Rust.
-
-This path can be used to access files from the repository, and that does not really depend on the implementation of the
-app.
-
-### Why do I need this library? And not implement it by myself?
-
-Less boilerplate code. Call the function and get the result.
-
-The other ways to do it, and when to pick them:
-[WHY.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/main/WHY.md).
-
-## Docs map
-
+- [API on docs.rs](https://docs.rs/app_root_folder): every function and error.
+- [WHY.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/WHY.md): why it exists, when not to use it, what else does the job.
 - [ARCHITECTURE.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/ARCHITECTURE.md): how it is built.
 - [Decision records](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/docs/decisions): choices made and why.
 - [User stories](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/docs/user-stories.md): who uses it and for what.
+- [Develop](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/docs/development.md): tools, gate, release, and other ways to get paths.
+- [Needs](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/docs/needs.md): what to install to work on it.
+- [Dev flow model](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/docs/architecture/dev-flow/atlas.yaml): the path from a commit to a release.
+- [Brand book](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/docs/brand.md): name, colours and logo.
 - [CHANGELOG.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/CHANGELOG.md): what changed in each release.
 - [SECURITY.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/SECURITY.md): how to report a vulnerability.
 
-## Use with AI agents
+## Use with AI agents 🤖
 
-The repo ships one agent skill, [skills/app-root-folder/SKILL.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/skills/app-root-folder/SKILL.md): which function to
-call at start-up and the build-folder rule. It runs no scripts and fetches nothing. Copy the `skills/app-root-folder`
-folder into your agent's skills directory (for Claude Code, `.claude/skills/`) to use it. The rules for agents that
-change this repo are in [AGENTS.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/AGENTS.md); the design is in [ARCHITECTURE.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/ARCHITECTURE.md).
+Copy the folder of [the skill](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/skills/app-root-folder/SKILL.md) into your agent's skills directory: it says which
+function to call, runs no scripts and fetches nothing. The rules for changing the crate are in [AGENTS.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/AGENTS.md).
 
-## License
+## How this is built
+
+Most of this code and documentation is written by AI coding agents under the maintainer's direction. Every change passes
+the repository's automated checks before it lands; not every line is reviewed by a person.
+
+## License 📄
 
 ISC, see [LICENSE.txt](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/LICENSE.txt). The brand artwork in `brand/` is CC-BY-4.0 ([brand book](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/docs/brand.md)).
-
-## Dev
-
-Tools: [just](https://just.systems), [prek](https://github.com/j178/prek), Rust via rustup (the toolchain is pinned in
-`rust-toolchain.toml`), [cargo-deny](https://github.com/EmbarkStudios/cargo-deny), [cargo-shear](https://github.com/Boshen/cargo-shear).
-
-```shell
-just dev-hooks   # install the git hook (once per clone)
-just q-check     # the full gate: hooks (fmt, clippy, tests, docs), cargo deny, cargo package
-just             # all recipes
-```
-
-`README.registry.md` is the copy crates.io shows, with links to the version's tag. Never edit it: after a change to
-this README or to the version, write it again with `uvx --from evocaslab-dossier==0.10.0 dossier registry --write`.
-
-Release: a pull request that moves `[Unreleased]` in [CHANGELOG.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/CHANGELOG.md) to the new version, bumps
-`Cargo.toml` and writes `README.registry.md` again. When it lands on `main`, `.github/workflows/release.yml` sees the untagged version, runs the checks
-(including `cargo semver-checks`), publishes to crates.io by trusted publishing, and creates the `vX.Y.Z` tag and the
-GitHub release from the changelog. Rules for contributors and agents: [AGENTS.md](https://github.com/evocaslab/rs_lib_i_app_root_folder/blob/v0.2.0/AGENTS.md).
-
-CI (`.github/workflows/ci.yml`) runs on every pull request: the prek gate (format, clippy, tests, rustdoc, zizmor,
-markdownlint, gitleaks, `dossier check`: the documents in `dossier.yaml`, their links and the no-dependency rule), a `bash -n` parse of the scripts under bash 3.2, tests and clippy on Linux and Windows, a check
-on the MSRV, `cargo deny` and a publish dry run. The tests include property tests (proptest) over generated folder
-layouts. macOS tests and clippy run every night and before a release (`.github/workflows/nightly-macos.yml`), not on
-pull requests.
-
-## Other
-
-Maybe you will be interested in:
-
-- Ways to get similar paths
-
-  - Get the CWD (current working directory)
-
-    - <https://doc.rust-lang.org/stable/std/env/fn.current_dir.html>
-
-  - Path to the folder with the Cargo.toml file of the crate (not the workspace)
-    - <https://doc.rust-lang.org/cargo/reference/environment-variables.html#environment-variables-cargo-sets-for-crates>
-    - <https://gist.github.com/Alirex/db9655d8d6f2ddc27ce0cf8f195f0cba>
-
-- Ways to get other useful paths:
-  - Platform-specific, user-accessible locations
-    - <https://crates.io/crates/directories>
-
-## Needs
-
-Generated from `needs.yaml` (`needs render`).
-
-<!-- prettier-ignore-start -->
-<!-- needs:begin (generated by scripts/needs.py render; do not edit) -->
-| Need | Contexts | Level | Why |
-| --- | --- | --- | --- |
-| `cargo` (tool) | develop, test, ci, release | required | builds, tests and packages the crate; the compiler is pinned by rust-toolchain.toml |
-| `rustfmt` (tool) | develop, ci | required | format hook (component listed in rust-toolchain.toml) |
-| `cargo-clippy` (tool) | develop, ci | required | lint hook with -D warnings (component listed in rust-toolchain.toml) |
-| `cargo-deny` (tool) | develop, ci | required | just q-check runs cargo deny check; CI uses cargo-deny-action |
-| `cargo-shear` (tool) | develop, ci | required | rust-shear hook fails on an unused dependency; CI installs it before the hooks |
-| `git` (tool) | develop, ci, release | required | version control and tag-based release |
-| `just` (tool) | develop, ci | required | task runner for the q-check gate and dev recipes |
-| `prek` (tool) | develop, ci | required | runs the quality gate hooks (uvx prek in CI) |
-| `uv` (tool) | develop, ci | required | runs the needs app and prek |
-| `node` (tool) | develop, ci | required | markdownlint and prettier hooks need Node.js on PATH |
-| `jq` (tool) | develop, ci, release | required | just rel-check and the msrv CI job read the version from cargo metadata |
-| `gh` (tool) | develop, release | optional | pull requests, issues and checking CI runs |
-| `crates.io,static.crates.io,index.crates.io` (network) | develop, test, ci, release | required | cargo fetches dependencies; the release workflow publishes by trusted publishing |
-| `github.com` (network) | develop, ci, release | required | prek downloads the hook repositories; CI and the release run there |
-<!-- needs:end -->
-<!-- prettier-ignore-end -->

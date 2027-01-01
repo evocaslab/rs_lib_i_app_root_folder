@@ -9,6 +9,8 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - The crates.io page shows `README.registry.md`, a generated copy of the README whose links point at the release tag.
+- The README is a short front page: the reasons are in `WHY.md`, the development notes in `docs/development.md` and the
+  needs table in `docs/needs.md`.
 
 ### Fixed
 
