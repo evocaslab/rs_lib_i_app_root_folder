@@ -58,13 +58,25 @@ rel-check tag="":
     grep -q "^## \[$version\]" CHANGELOG.md || { echo "CHANGELOG.md has no section for $version" >&2; exit 1; }
     echo "ok: $tag"
 
-# Dry-run of the publish (no upload). The real publish runs from the tag in CI (release.yml).
+# Dry-run of the publish (no upload).
 [group('release')]
 rel-dry-run:
     scripts/quality/cargo.sh publish --dry-run --locked
 
-# Release preflight: the full gate, then the publish dry run; stops on any failure. It never tags or publishes:
+# Release preflight: the full gate, then the publish dry run; stops on any failure. With a version (X.Y.Z) it also
+# checks that Cargo.toml and CHANGELOG.md name it and that its tag is free. It never tags or publishes:
 # release.yml does that from main (AGENTS.md "Release").
 [group('release')]
-release: q-check rel-dry-run
-    @echo "ready: land the version-bump pull request; release.yml tags and publishes from main"
+release version="": q-check rel-dry-run
+    #!/usr/bin/env bash
+    set -euo pipefail
+    version="{{ version }}"
+    if [[ -n "$version" ]]; then
+        just rel-check "v$version"
+        tags="$(git ls-remote --tags origin "refs/tags/v$version")"
+        if [[ -n "$tags" ]]; then
+            echo "v$version is already tagged: bump the version" >&2
+            exit 1
+        fi
+    fi
+    echo "ready: land the version-bump pull request; release.yml tags and publishes from main"
