@@ -6,6 +6,26 @@ under `cargo run`, `cargo test` and `cargo run --example`. `app_root_folder` giv
 executable, or, when it is in a cargo build folder (its folder or a parent holds `.cargo-lock`), the nearest parent of
 the build folder with a `target` folder.
 
+## Why do I need this?
+
+This can be useful when CWD (current working directory) is not enough.
+
+And the `manifest directory` is different.
+
+You can see the same thing in Python as:
+
+- BASE_DIR
+- ROOT_DIR
+
+So, this can be useful, also, for projects that moving from Python (with this approach) to Rust.
+
+This path can be used to access files from the repository, and that does not really depend on the implementation of the
+app.
+
+## Why do I need this library? And not implement it by myself?
+
+Less boilerplate code. Call the function and get the result.
+
 ## When not to use it
 
 - Your build output is not a folder called `target` (`CARGO_TARGET_DIR`, `build.target-dir`): the rule does not find
