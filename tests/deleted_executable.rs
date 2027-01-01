@@ -30,7 +30,10 @@ fn a_deleted_executable_is_executable_missing() {
     let folder = Path::new(env!("CARGO_TARGET_TMPDIR")).join("deleted_executable");
     fs::create_dir_all(&folder).unwrap();
     let copy = fs::canonicalize(&folder).unwrap().join("removes_itself");
-    let _ = fs::remove_file(&copy);
+    // A run that was killed before the child removed the link leaves it behind.
+    if copy.exists() {
+        fs::remove_file(&copy).unwrap();
+    }
     // A hard link, not a copy: no writer of the file can make the start fail with "text file busy".
     fs::hard_link(std::env::current_exe().unwrap(), &copy).unwrap();
     let output = Command::new(&copy)
