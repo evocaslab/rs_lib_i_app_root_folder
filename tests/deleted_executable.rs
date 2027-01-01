@@ -7,7 +7,7 @@ use std::fs;
 use std::path::Path;
 use std::process::Command;
 
-use app_root_folder::{AppRootFolderError, try_get_executable_path};
+use app_root_folder::{AppRootFolderError, get_executable_path, try_get_executable_path};
 
 /// Set for the child: the copy of this test binary that removes itself.
 const CHILD: &str = "APP_ROOT_FOLDER_DELETED_CHILD";
@@ -24,6 +24,9 @@ fn a_deleted_executable_is_executable_missing() {
             path.to_str().unwrap(),
             format!("{} (deleted)", Path::new(&copy).display())
         );
+        // The variant without `try_` panics with the same message.
+        let panic = std::panic::catch_unwind(get_executable_path).unwrap_err();
+        assert_eq!(panic.downcast_ref::<String>(), Some(&error.to_string()));
         println!("child saw the executable missing");
         return;
     }
