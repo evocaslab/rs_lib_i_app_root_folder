@@ -58,20 +58,25 @@ rel-check tag="":
     grep -q "^## \[$version\]" CHANGELOG.md || { echo "CHANGELOG.md has no section for $version" >&2; exit 1; }
     echo "ok: $tag"
 
-# Before a release, on the release branch: the gate, version and changelog, a publish dry run, a free tag.
-# Publishes nothing: landing the version on main does (release.yml).
-[group('release')]
-release version: q-check (rel-check ("v" + version)) rel-dry-run
-    #!/usr/bin/env bash
-    set -euo pipefail
-    tags="$(git ls-remote --tags origin "refs/tags/v{{ version }}")"
-    if [[ -n "$tags" ]]; then
-        echo "v{{ version }} is already tagged: bump the version" >&2
-        exit 1
-    fi
-    echo "ok: v{{ version }} is ready; landing it on main publishes it (release.yml)"
-
 # Dry-run of the publish (no upload).
 [group('release')]
 rel-dry-run:
     scripts/quality/cargo.sh publish --dry-run --locked
+
+# Release preflight: the full gate, then the publish dry run; stops on any failure. With a version (X.Y.Z) it also
+# checks that Cargo.toml and CHANGELOG.md name it and that its tag is free. It never tags or publishes:
+# release.yml does that from main (AGENTS.md "Release").
+[group('release')]
+release version="": q-check rel-dry-run
+    #!/usr/bin/env bash
+    set -euo pipefail
+    version="{{ version }}"
+    if [[ -n "$version" ]]; then
+        just rel-check "v$version"
+        tags="$(git ls-remote --tags origin "refs/tags/v$version")"
+        if [[ -n "$tags" ]]; then
+            echo "v$version is already tagged: bump the version" >&2
+            exit 1
+        fi
+    fi
+    echo "ready: land the version-bump pull request; release.yml tags and publishes from main"

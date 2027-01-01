@@ -4,10 +4,11 @@
 //! crate, not of the workspace or the installed app) is the wrong answer. Like `BASE_DIR` / `ROOT_DIR` in Python
 //! projects, the path can be used to find files that live next to the app.
 //!
-//! The rule: take the folder of the running executable. If it is a cargo build folder (`target/debug`,
-//! `target/release`, `target/<triple>/debug`, ...; recognised by the `.cargo-lock` file cargo puts there), go up to the
-//! folder that contains `target`. So `cargo run` and a binary copied out of `target` both give the folder where the
-//! app's files are.
+//! The rule: take the folder of the running executable. If it is in a cargo build folder (`target/debug`,
+//! `target/release`, `target/<triple>/debug`, ... or a subfolder of one; recognised by the `.cargo-lock` file cargo puts
+//! in the build folder), go up to the folder that contains `target`. So `cargo run`, `cargo test` and a binary copied
+//! out of `target` all give the folder where the app's files are. A build folder with another name than `target` is not
+//! supported.
 //!
 //! ```rust
 //! let root = app_root_folder::get_app_root_folder();
@@ -30,3 +31,8 @@ pub use get_executable_path::{
 
 pub mod get_app_root_folder;
 pub mod get_executable_path;
+
+/// Runs the README's Rust example as a doc test, so the published front door cannot rot.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+pub struct ReadmeDoctests;

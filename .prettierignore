@@ -1,0 +1,4 @@
+# `brandforge build` output: a fixer would make it stale.
+brand/generated/
+# Written by `needs render`.
+docs/needs.md

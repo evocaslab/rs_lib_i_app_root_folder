@@ -8,6 +8,31 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The crates.io page shows `README.registry.md`, a generated copy of the README whose links point at the release tag.
+- The README is a short front page: the reasons are in `WHY.md`, the development notes in `docs/development.md` and the
+  needs table in `docs/needs.md`.
+
+### Fixed
+
+- An executable path with `..` inside `target/`, such as `target/debug/../release/app`, gives the project folder;
+  before, it failed with `NoTargetFolder`.
+- A folder named `target` inside the cargo build folder (`target/debug/target`) is no longer taken for the sign of the
+  project root; before, the build folder was returned instead of the project folder.
+- `get_app_root_folder_by_executable` and its `try_` variant return `.` for a relative executable path inside `target/`
+  such as `target/debug/app`; before, they failed with `RootMissing` on an empty path.
+- `get_app_root_folder_by_executable` and its `try_` variant return `.` for a bare executable name such as `app`;
+  before, they reported a missing folder with an empty path.
+- Test and example binaries (`cargo test`, `cargo run --example`) get the project folder; before, they got their own
+  folder inside `target`.
+
+## [0.2.0] - 2026-12-23
+
+### Changed
+
+- README: a light and dark banner with the crate's mark, built from `brand/`.
+- README: a maturity line and a docs map with links to the decision records and the security policy.
+- The README links are absolute (crates.io renders them as written), the README example runs as a doc test, and the
+  headings carry no emoji.
 - The repository moved from `Alirex` to `evocaslab` (GitHub redirects the old URLs): `repository` in `Cargo.toml`,
   the README badge and the links name the new owner, and the crates.io trusted publisher must name owner `evocaslab`.
 - Git history rewritten on 2026-11-28 to replace a personal commit e-mail: every commit SHA changed, and the tags
@@ -32,6 +57,10 @@ All notable changes to this project are documented here. The format follows
 
 - Going up from a build folder, a file named `target` no longer counts as the cargo target folder; only a folder does.
 
+### Added
+
+- README states maturity and links the decision records and security policy
+
 ## [0.1.1] - 2026-10-25
 
 ### Changed
@@ -52,6 +81,7 @@ All notable changes to this project are documented here. The format follows
 
 First release on crates.io (the source is the commit `e561dc0`; there was no git tag, `v0.1.0` now points to it).
 
-[Unreleased]: https://github.com/evocaslab/rs_lib_i_app_root_folder/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/evocaslab/rs_lib_i_app_root_folder/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/evocaslab/rs_lib_i_app_root_folder/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/evocaslab/rs_lib_i_app_root_folder/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/evocaslab/rs_lib_i_app_root_folder/releases/tag/v0.1.0

@@ -1,7 +1,7 @@
 //! The root folder of the app.
 
 use crate::get_executable_path::{AppRootFolderError, ExecutablePath, try_get_executable_path};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Path to the app root folder.
 ///
@@ -13,17 +13,31 @@ use std::path::PathBuf;
 /// If the binary is moved out of the build folder, it is the folder of the binary.
 pub type AppRootFolderPath = PathBuf;
 
+/// Replaces an empty path with `.`, which is what `Path::parent` and `Path::ancestors` yield for the current folder.
+fn current_if_empty(path: &Path) -> &Path {
+    if path.as_os_str().is_empty() {
+        Path::new(".")
+    } else {
+        path
+    }
+}
+
 /// Returns the app root folder for the given executable, or why it cannot be found.
 ///
-/// If the executable's folder is a cargo build folder (it holds a `.cargo-lock` file), the result is the nearest parent
-/// folder that contains a `target` folder, for example:
+/// If the executable is in a cargo build folder (its folder or a parent holds a `.cargo-lock` file), the result is the
+/// nearest parent of the build folder that contains a `target` folder. Build folders are, for example:
 ///
 /// - `target/debug`
 /// - `target/release`
 /// - `target/{target}/debug`
 /// - `target/{target}/release`
 ///
+/// Test and example binaries sit in subfolders of these, so they give the same result.
+///
 /// Otherwise the folder of the executable already is the app root folder.
+///
+/// A build folder with another name than `target` (`CARGO_TARGET_DIR`, `build.target-dir`) is not supported: the
+/// result is then an error or a folder that is not your project.
 ///
 /// # Errors
 ///
@@ -51,23 +65,35 @@ pub fn try_get_app_root_folder_by_executable(
             .ok_or_else(|| AppRootFolderError::NoParent {
                 path: executable.clone(),
             })?;
+    // The parent of a bare name such as `app` is an empty path, which means the current folder.
+    let main_folder_candidate = current_if_empty(main_folder_candidate);
 
     // TODO: ? Make better indicator?
-    let build_folder_indicator = main_folder_candidate.join(".cargo-lock");
+    // Cargo puts `.cargo-lock` in the profile folder (`target/debug`). Test and example binaries sit deeper, in folders
+    // that differ between cargo versions (`deps`, `examples`, `build/<package>/<hash>/out`): search the whole way up.
+    let build_folder = main_folder_candidate
+        .ancestors()
+        .find(|folder| folder.join(".cargo-lock").exists());
 
-    let root: PathBuf = if build_folder_indicator.exists() {
+    let root = if let Some(build_folder) = build_folder {
         // The executable is in the target/..., we need to go up.
-        main_folder_candidate
+        // Only real parents: the build folder may hold its own `target` folder. `.` and `..` have none to reach
+        // lexically (the next ancestor of `.` is the empty path, and the one of `..` is a folder below it), so they are
+        // passed over; the walk goes on, as a `..` in the middle of a path has real parents before it.
+        let folder = build_folder
             .ancestors()
+            .filter(|folder| folder.file_name().is_some())
+            .filter_map(Path::parent)
             // A folder: a file named `target` is not a cargo target folder.
-            .find(|folder| folder.join("target").is_dir())
+            .find(|folder| current_if_empty(folder).join("target").is_dir())
             .ok_or_else(|| AppRootFolderError::NoTargetFolder {
                 path: executable.clone(),
-            })?
-            .into()
+            })?;
+        // For a relative path such as `target/debug/app`, `ancestors()` yields an empty path for the current folder.
+        current_if_empty(folder).to_path_buf()
     } else {
         // The parent of the binary is already the app root folder.
-        main_folder_candidate.into()
+        main_folder_candidate.to_path_buf()
     };
 
     if root.exists() {
@@ -150,7 +176,6 @@ pub fn get_app_root_folder() -> AppRootFolderPath {
 mod tests {
     use super::*;
     use std::fs;
-    use std::path::Path;
 
     /// A scratch folder under the system temp dir, removed on drop.
     struct Scratch(PathBuf);
@@ -215,6 +240,24 @@ mod tests {
     }
 
     #[test]
+    fn executable_below_the_build_folder_gives_the_project_folder() {
+        let scratch = Scratch::new("below");
+        let build = scratch.0.join("target").join("debug");
+        fs::create_dir_all(&build).unwrap();
+        fs::write(build.join(".cargo-lock"), "").unwrap();
+        for below in ["deps", "examples", "build/app/0123/out"] {
+            let folder = build.join(below);
+            fs::create_dir_all(&folder).unwrap();
+            let executable = executable_in(&folder);
+            assert_eq!(
+                get_app_root_folder_by_executable(&executable),
+                scratch.0,
+                "{below}"
+            );
+        }
+    }
+
+    #[test]
     #[should_panic(expected = "No parent folder with a 'target' folder")]
     fn build_folder_without_target_parent_panics() {
         let scratch = Scratch::new("no_target");
@@ -266,6 +309,15 @@ mod tests {
     }
 
     #[test]
+    fn a_bare_executable_name_gives_the_current_folder() {
+        let executable = ExecutablePath::from("app");
+        assert_eq!(
+            try_get_app_root_folder_by_executable(&executable).unwrap(),
+            Path::new(".")
+        );
+    }
+
+    #[test]
     fn try_running_app_has_an_existing_root_folder() {
         assert!(try_get_app_root_folder().unwrap().is_dir());
     }
@@ -279,6 +331,29 @@ mod tests {
         // A file called `target` next to the executable must not stop the walk up.
         fs::write(build.join("target"), "").unwrap();
         let executable = executable_in(&build);
+        assert_eq!(get_app_root_folder_by_executable(&executable), scratch.0);
+    }
+
+    #[test]
+    fn a_target_folder_inside_the_build_folder_does_not_stop_the_walk_up() {
+        let scratch = Scratch::new("target_in_build");
+        let build = scratch.0.join("target").join("debug");
+        fs::create_dir_all(build.join("target")).unwrap();
+        fs::write(build.join(".cargo-lock"), "").unwrap();
+        let executable = executable_in(&build);
+        assert_eq!(get_app_root_folder_by_executable(&executable), scratch.0);
+    }
+
+    #[test]
+    fn a_parent_component_inside_target_does_not_stop_the_walk_up() {
+        let scratch = Scratch::new("dotdot");
+        let target = scratch.0.join("target");
+        let release = target.join("release");
+        fs::create_dir_all(target.join("debug")).unwrap();
+        fs::create_dir_all(&release).unwrap();
+        fs::write(release.join(".cargo-lock"), "").unwrap();
+        executable_in(&release);
+        let executable = target.join("debug").join("..").join("release").join("app");
         assert_eq!(get_app_root_folder_by_executable(&executable), scratch.0);
     }
 
